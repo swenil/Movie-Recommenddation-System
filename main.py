@@ -285,19 +285,19 @@ async def attach_tmdb_card_by_title(title: str) -> Optional[TMDBMovieCard]:
 def load_pickles():
     global df, indices_obj, tfidf_matrix, tfidf_obj, TITLE_TO_IDX
 
-    # Load df
+    print("Loading df.pkl")
     with open(DF_PATH, "rb") as f:
         df = pickle.load(f)
 
-    # Load indices
+    print("Loading indices.pkl")
     with open(INDICES_PATH, "rb") as f:
         indices_obj = pickle.load(f)
 
-    # Load TF-IDF matrix (usually scipy sparse)
+    print("Loading tfidf_matrix.pkl")
     with open(TFIDF_MATRIX_PATH, "rb") as f:
         tfidf_matrix = pickle.load(f)
 
-    # Load tfidf vectorizer (optional, not used directly here)
+    print("Loading tfidf.pkl")
     with open(TFIDF_PATH, "rb") as f:
         tfidf_obj = pickle.load(f)
 
