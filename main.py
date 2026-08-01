@@ -9,7 +9,7 @@ import pandas as pd
 import httpx
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
 # =========================
@@ -46,7 +46,7 @@ app.add_middleware(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DF_PATH = os.path.join(BASE_DIR, "df.pkl")
-INDICES_PATH = os.path.join(BASE_DIR, "indives.pkl")
+INDICES_PATH = os.path.join(BASE_DIR, "indices.pkl")
 TFIDF_MATRIX_PATH = os.path.join(BASE_DIR, "tfidf_matrix.pkl")
 TFIDF_PATH = os.path.join(BASE_DIR, "tfidf.pkl")
 
@@ -62,7 +62,7 @@ TITLE_TO_IDX: Optional[Dict[str, int]] = None
 # =========================
 
 class TMDBMovieCard(BaseModel):
-    tmdb_id = int
+    tmdb_id: int
     title: str
     poster_url: Optional[str] = None
     release_date: Optional[str] = None
@@ -70,13 +70,13 @@ class TMDBMovieCard(BaseModel):
 
 
 class TMDBMovieDetails(BaseModel):
-    tmdb_id = int
+    tmdb_id: int
     title: str
     overview: Optional[str] = None
     release_date: Optional[str] = None
     poster_url: Optional[str] = None
-    backdrop: Optional[str] = None
-    genres: List[dict] = []
+    backdrop_url: Optional[str] = None
+    genres: List[dict] = Field(default_factory=list)
 
 
 class TFIDFRecItem(BaseModel):
